@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lebaran Bersama - RealUcup</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root { 
+            --gold: #d4af37; 
+            --silver: #bdc3c7;
+            --card-bg: rgba(255, 255, 255, 0.07); 
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- GLOBAL RESET & ANTI KOTAK PUTIH --- */
+        * { 
+            box-sizing: border-box; 
+            transition: 0.3s; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-tap-highlight-color: transparent !important; /* FIX KOTAK PUTIH */
+            user-select: none;
+        }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #0f0c29, #1a1a2e, #16213e); 
+            color: #fff; 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: url('https://www.transparenttextures.com/patterns/stardust.png'); 
+            opacity: 0.5; z-index: -1; 
+        }
+
+        .container { max-width: 480px; margin: 0 auto; padding: 20px; }
+        
+        header { text-align: center; padding: 40px 0; }
+        .glow-title { 
+            font-family: 'Amiri', serif; font-size: 55px; color: var(--gold); 
+            text-shadow: 0 0 20px var(--gold); margin-bottom: 5px;
+        }
+
+        .card { 
+            background: var(--card-bg); border: 1px solid var(--border-gold); 
+            border-radius: 20px; padding: 20px; margin-bottom: 20px; 
+            backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-head { 
+            color: var(--gold); font-weight: bold; font-size: 13px; 
+            display: flex; align-items: center; gap: 8px; margin-bottom: 20px; 
+            text-transform: uppercase;
+        }
+
+        .grid-4, .grid-3 { display: grid; gap: 10px; }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+        .box, .s-box { 
+            background: rgba(0,0,0,0.4); padding: 12px 5px; 
+            border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .box b, .s-box b { display: block; font-size: 18px; color: var(--gold); }
+
+        /* Input Styles */
+        .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        input { 
+            flex: 1; background: rgba(0,0,0,0.5); border: 1px solid var(--border-gold); 
+            border-radius: 10px; padding: 12px; color: #fff; outline: none; 
+            user-select: text;
+        }
+
+        .btn-gold { 
+            background: var(--gold); color: #000; border: none; 
+            padding: 12px 18px; border-radius: 10px; font-weight: bold; cursor: pointer;
+        }
+        .btn-gold:active, .tap-btn:active, .reset-btn:active { transform: scale(0.9); }
+
+        /* --- SURAT (WARNA DIBEDAIN) --- */
+        .scroller { 
+            max-height: 400px; overflow-y: auto; background: rgba(0,0,0,0.4); 
+            padding: 15px; border-radius: 15px; margin-top: 15px; border: 1px solid var(--border-gold);
+        }
+        .ayah-box { margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .ar { font-family: 'Amiri', serif; font-size: 28px; text-align: right; color: var(--gold); line-height: 2.2; }
+        .la { font-size: 13px; color: #00ffcc; font-style: italic; margin: 10px 0; display: block; } /* Latin: Hijau Toska */
+        .in { font-size: 12px; color: #ecf0f1; opacity: 0.9; line-height: 1.6; } /* Arti: Putih Abu */
+
+        /* --- TASBIH CENTERED & FIX KOTAK PUTIH --- */
+        .tasbih-box { text-align: center; }
+        #t-num { font-size: 75px; margin: 10px 0; color: #fff; text-shadow: 0 0 15px var(--gold); }
+        .tasbih-actions { display: flex; justify-content: center; align-items: center; gap: 20px; }
+        
+        .tap-btn { 
+            width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--gold); 
+            background: transparent; color: var(--gold); font-weight: bold; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .reset-btn { 
+            width: 50px; height: 50px; border-radius: 50%; 
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border-gold); color: var(--gold);
+            display: flex; align-items: center; justify-content: center; outline: none;
+        }
+
+        /* --- DOA TABS CENTERED --- */
+        .doa-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .doa-tabs button { flex: none; width: 45%; } /* Biar imbang di tengah */
+
+        .doa-display { 
+            background: rgba(0,0,0,0.4); padding: 20px; border-radius: 15px; 
+            text-align: center; border: 1px solid var(--border-gold);
+        }
+
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border-gold); }
+        .music-panel { position: fixed; bottom: 30px; right: 20px; z-index: 1000; }
+        .music-btn { 
+            width: 60px; height: 60px; border-radius: 50%; background: var(--gold); 
+            border: none; color: #000; display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <header>
+            <p style="letter-spacing: 4px; font-size: 12px; opacity: 0.8;">MARHABAN YA</p>
+            <h1 class="glow-title">Ramadhan</h1> "Selamat Hari Raya Idul Fitri 1447 H. Mohon Maaf Lahir dan Batin. Semoga keberkahan Ramadhan tetap bersemi di hati kita selamanya."
+            <p style="opacity: 0.6;">1447 H / 2026 M</p>
+        </header>
+
+        <div class="card">
+            <div class="card-head"><i data-lucide="timer"></i> Countdown</div>
+            <div class="grid-4">
+                <div class="box"><b id="d">00</b><small>Hari</small></div>
+                <div class="box"><b id="h">00</b><small>Jam</small></div>
+                <div class="box"><b id="m">00</b><small>Menit</small></div>
+                <div class="box"><b id="s">00</b><small>Detik</small></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head"><i data-lucide="map-pin"></i> Jadwal Sholat Berdasarkan Kota</div>
+            <div class="input-row">
+                <input type="text" id="cityInput" placeholder="Nama Kota: Jakarta">
+                <button class="btn-gold" onclick="getSholat()">CEK</button>
+            </div>
+            <div id="sholatResult" class="grid-3" style="display:none; margin-top:15px;">
+                <div class="s-box"><small>Imsak</small><b id="Imsak">--:--</b></div>
+                <div class="s-box"><small>Subuh</small><b id="Fajr">--:--</b></div>
+                <div class="s-box"><small>Dzuhur</small><b id="Dhuhr">--:--</b></div>
+                <div class="s-box"><small>Ashar</small><b id="Asr">--:--</b></div>
+                <div class="s-box"><small>Maghrib</small><b id="Maghrib">--:--</b></div>
+                <div class="s-box"><small>Isya</small><b id="Isha">--:--</b></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head"><i data-lucide="book"></i> Cari Surat Berdasarkan Nomor</div>
+            <div class="input-row">
+                <input type="text" id="surahInput" placeholder="Cari Surah: 2 ( Al-Baqarah )">
+                <button class="btn-gold" onclick="searchSurah()">CARI</button>
+            </div>
+            <div id="surahDisplay" style="display:none;">
+                <h2 id="surahTitle" style="text-align:center; color:var(--gold); margin: 15px 0;"></h2>
+                <div id="ayahList" class="scroller"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head" style="justify-content: center;"><i data-lucide="refresh-cw"></i> Tasbih Digital</div>
+            <div class="tasbih-box">
+                <div id="t-label" style="color:var(--gold); font-size:12px; letter-spacing:2px;">SUBHANALLAH</div>
+                <div id="t-num">0</div>
+                <div class="tasbih-actions">
+                    <button class="reset-btn" onclick="resetT()"><i data-lucide="rotate-ccw"></i></button>
+                    <button class="tap-btn" onclick="addT()">TAP</button>
+                    <button class="reset-btn" onclick="nextT()"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head" style="justify-content: center;"><i data-lucide="heart"></i> Doa Ramadan</div>
+            <div class="doa-tabs">
+                <button class="btn-gold" onclick="showDoa('sahur')">Niat Sahur</button>
+                <button class="btn-gold" onclick="showDoa('buka')">Doa Buka</button>
+            </div>
+            <div id="doaDisplay" class="doa-display" style="display:none;">
+                <p class="ar" id="doaAr"></p>
+                <p class="la" id="doaLa"></p>
+                <p class="in" id="doaIn"></p>
+            </div>
+        </div>
+
+        <footer>
+            <h2 style="color:var(--gold); letter-spacing:3px;">LEBARAN BERSAMA REALUCUP 🙏🏼🙏🏼</h2>
+            <p style="font-size:20px; opacity:0.4; margin-top:20px;">&copy; 2026 Lebaran Bersama RealUcup</p> 
+            <p style="font-size:10px; opacity:0.4; margin-top:10px;">"Resmi Di Buat Pada Hari/Tanggal Senin 2 Maret 2026, Bertujuan Nya Di Buatkan Website Ini Untuk Bersenang-senang Dan Bisa Membaca Surat-surat Di Dalam Website Kami."</p>
+        </footer>
+    </div>
+
+    <div class="music-panel">
+        <button id="musicBtn" class="music-btn" onclick="toggleMusic()"><i data-lucide="volume-x"></i></button>
+    </div>
+    <audio id="bgMusic" loop src="https://files.catbox.moe/b6i1sj.mp4""></audio>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Countdown
+        function countdown() {
+            const target = new Date("March 20, 2026 00:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = target - now;
+                document.getElementById("d").innerText = Math.max(0, Math.floor(d / (1000 * 60 * 60 * 24)));
+                document.getElementById("h").innerText = Math.max(0, Math.floor((d / (1000 * 60 * 60)) % 24));
+                document.getElementById("m").innerText = Math.max(0, Math.floor((d / (1000 * 60)) % 60));
+                document.getElementById("s").innerText = Math.max(0, Math.floor((d / 1000) % 60));
+            }, 1000);
+        }
+        countdown();
+
+        // 2. Sholat
+        async function getSholat() {
+            const city = document.getElementById("cityInput").value;
+            if(!city) return;
+            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=4`);
+            const j = await res.json();
+            const t = j.data.timings;
+            document.getElementById("sholatResult").style.display = "grid";
+            ["Imsak", "Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(k => document.getElementById(k).innerText = t[k]);
+        }
+
+        // 3. Quran
+        async function searchSurah() {
+            const v = document.getElementById("surahInput").value.trim();
+            if(!v) return;
+            const l = await fetch('https://api.alquran.cloud/v1/surah').then(r => r.json());
+            const s = l.data.find(x => x.englishName.toLowerCase().includes(v.toLowerCase()) || x.number == v);
+            const [ar, lt, id] = await Promise.all([
+                fetch(`https://api.alquran.cloud/v1/surah/${s.number}/quran-uthmani`).then(r => r.json()),
+                fetch(`https://api.alquran.cloud/v1/surah/${s.number}/en.transliteration`).then(r => r.json()),
+                fetch(`https://api.alquran.cloud/v1/surah/${s.number}/id.indonesian`).then(r => r.json())
+            ]);
+            document.getElementById("surahDisplay").style.display = "block";
+            document.getElementById("surahTitle").innerText = s.englishName;
+            let h = '';
+            ar.data.ayahs.forEach((a, i) => {
+                h += `<div class="ayah-box"><div class="ar">${a.text}</div><span class="la">${lt.data.ayahs[i].text}</span><p class="in">${id.data.ayahs[i].text}</p></div>`;
+            });
+            document.getElementById("ayahList").innerHTML = h;
+            document.getElementById("surahDisplay").scrollIntoView({behavior: "smooth"});
+        }
+
+        // 4. Tasbih
+        let cnt = 0, ix = 0, lbs = ["SUBHANALLAH", "ALHAMDULILLAH", "ALLAHU AKBAR"];
+        function addT() { cnt++; if(cnt > 33) { cnt = 0; nextT(); } document.getElementById("t-num").innerText = cnt; }
+        function nextT() { ix = (ix + 1) % 3; cnt = 0; document.getElementById("t-label").innerText = lbs[ix]; document.getElementById("t-num").innerText = 0; }
+        function resetT() { cnt = 0; document.getElementById("t-num").innerText = 0; }
+
+        // 5. Doa
+        const doas = {
+            sahur: { a: "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى", l: "Nawaitu shauma ghadin 'an ada'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala.", i: "Aku niat berpuasa esok hari karena Allah Ta'ala." },
+            buka: { a: "اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ بِرَحْمَتِكَ يَا اَرْحَمَ الرَّحِمِيْنَ", l: "Allahumma laka sumtu wa bika aamantu wa 'ala rizqika afthartu birahmatika yaa arhamar raahimiin.", i: "Ya Allah, untuk-Mu aku berpuasa, dan dengan rezeki-Mu aku berbuka." }
+        };
+        function showDoa(k) {
+            document.getElementById("doaDisplay").style.display = "block";
+            document.getElementById("doaAr").innerText = doas[k].a;
+            document.getElementById("doaLa").innerText = doas[k].l;
+            document.getElementById("doaIn").innerText = doas[k].i;
+            document.getElementById("doaDisplay").scrollIntoView({behavior: "smooth"});
+        }
+
+        // 6. Music
+        function toggleMusic() {
+            const m = document.getElementById("bgMusic");
+            const b = document.getElementById("musicBtn");
+            if(m.paused) { m.play(); b.innerHTML = '<i data-lucide="volume-2"></i>'; }
+            else { m.pause(); b.innerHTML = '<i data-lucide="volume-x"></i>'; }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
